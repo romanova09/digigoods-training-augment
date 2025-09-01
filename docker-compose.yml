@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: digigoods
       POSTGRES_PASSWORD: digigoods
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:5435:5432"
     volumes:
       - db_data:/var/lib/postgresql/data
     healthcheck:
@@ -23,7 +23,7 @@ services:
     ports:
       - "127.0.0.1:8080:8080"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/digigoods
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5435/digigoods
       SPRING_DATASOURCE_USERNAME: digigoods
       SPRING_DATASOURCE_PASSWORD: digigoods
     depends_on:
